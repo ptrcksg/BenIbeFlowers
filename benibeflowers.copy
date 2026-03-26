@@ -1,0 +1,139 @@
+-- MariaDB dump 10.19  Distrib 10.4.32-MariaDB, for Win64 (AMD64)
+--
+-- Host: localhost    Database: benibeflowers_official
+-- ------------------------------------------------------
+-- Server version	10.4.32-MariaDB
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `admins`
+--
+
+DROP TABLE IF EXISTS `admins`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `admins` (
+  `login_id` int(5) NOT NULL,
+  `email` varchar(30) NOT NULL,
+  `password` varchar(20) NOT NULL,
+  `date` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`login_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `admins`
+--
+
+LOCK TABLES `admins` WRITE;
+/*!40000 ALTER TABLE `admins` DISABLE KEYS */;
+INSERT INTO `admins` VALUES (51029,'benibeflowers@gmail.com','123456','2024-01-28 16:00:00'),(60844,'benibeflowers','1234567','2024-04-10 12:46:17'),(82406,'benibeflowers@gmail.com','123456','2024-02-16 16:00:00'),(96385,'benibeflowers@gmail.com','123456','2024-03-09 16:00:00');
+/*!40000 ALTER TABLE `admins` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `customers`
+--
+
+DROP TABLE IF EXISTS `customers`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `customers` (
+  `customer_id` int(5) NOT NULL,
+  `customer_name` varchar(50) NOT NULL,
+  `address` varchar(100) DEFAULT NULL,
+  `phone_number` bigint(15) DEFAULT NULL,
+  PRIMARY KEY (`customer_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `customers`
+--
+
+LOCK TABLES `customers` WRITE;
+/*!40000 ALTER TABLE `customers` DISABLE KEYS */;
+INSERT INTO `customers` VALUES (28514,'Patrick Sigua','Blk 1 Lot 2 Austin St., Balibago, Pampanga',9357654321),(31625,' Corporal','DAU',9055549979),(61556,'Jhenina Capulong','789 Maple St, McArthur Highway, Balibago, Angeles City, Pampanga',9191234567),(81933,'Maxene Aban','230 Gen Hizon Ext, San Fernando, Pampanga',9171234567),(92405,'Anisa Camartin','Blk 12 Lot 3 Elm St., Dau, Mabalacat City, Pampanga',9225678901);
+/*!40000 ALTER TABLE `customers` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `flowers`
+--
+
+DROP TABLE IF EXISTS `flowers`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `flowers` (
+  `flower_id` int(2) NOT NULL AUTO_INCREMENT,
+  `flower_name` varchar(20) NOT NULL,
+  `stock` int(11) NOT NULL,
+  `age` varchar(2) DEFAULT NULL,
+  `price` decimal(10,2) NOT NULL,
+  PRIMARY KEY (`flower_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `flowers`
+--
+
+LOCK TABLES `flowers` WRITE;
+/*!40000 ALTER TABLE `flowers` DISABLE KEYS */;
+INSERT INTO `flowers` VALUES (1,'Red Rose',20,'3',110.00),(2,'Yellow Tulip',10,'5',80.00),(3,'Sunflowers',20,'1',90.00),(4,'White Lily',30,'2',100.00),(5,'Orchid',10,'4',60.00),(6,'Sampagita',10,'2',10.00);
+/*!40000 ALTER TABLE `flowers` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `orders`
+--
+
+DROP TABLE IF EXISTS `orders`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `orders` (
+  `order_id` int(10) NOT NULL AUTO_INCREMENT,
+  `date` date NOT NULL DEFAULT current_timestamp(),
+  `customer_id` int(5) NOT NULL,
+  `flower_id` int(2) NOT NULL,
+  `quantity` int(2) NOT NULL,
+  `total_cost` decimal(10,2) NOT NULL,
+  `type` char(2) NOT NULL,
+  PRIMARY KEY (`order_id`),
+  KEY `customer_id` (`customer_id`),
+  KEY `flower_id` (`flower_id`),
+  CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`customer_id`),
+  CONSTRAINT `orders_ibfk_2` FOREIGN KEY (`flower_id`) REFERENCES `flowers` (`flower_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `orders`
+--
+
+LOCK TABLES `orders` WRITE;
+/*!40000 ALTER TABLE `orders` DISABLE KEYS */;
+INSERT INTO `orders` VALUES (1,'2024-04-03',81933,1,2,220.00,'P'),(2,'2024-04-03',92405,2,5,400.00,'P'),(3,'2024-04-03',92405,4,3,300.00,'P'),(4,'2024-04-03',28514,3,2,180.00,'P'),(5,'2024-04-03',28514,1,4,440.00,'P'),(6,'2024-04-04',61556,1,2,220.00,'D'),(7,'2024-04-04',81933,5,6,360.00,'D'),(9,'2024-04-10',31625,2,10,800.00,'P');
+/*!40000 ALTER TABLE `orders` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2024-04-10 23:42:28
